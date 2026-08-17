@@ -1,0 +1,591 @@
+
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
+
+<title>I Love You ❤️</title>
+
+
+<style>
+
+/* =========================
+   PAGE
+========================= */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+
+    margin: 0;
+
+    width: 100%;
+    height: 100vh;
+
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            circle at center,
+            #ffb6c9,
+            #ff416c 45%,
+            #8b0035
+        );
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    font-family: Arial, sans-serif;
+}
+
+
+/* =========================
+   MAIN CONTAINER
+========================= */
+
+.container {
+
+    position: relative;
+
+    z-index: 10;
+
+    text-align: center;
+
+    width: 100%;
+
+    padding: 10px;
+}
+
+
+/* =========================
+   TITLE
+========================= */
+
+h1 {
+
+    color: white;
+
+    font-size: 34px;
+
+    margin-bottom: 25px;
+
+    text-shadow:
+        0 0 5px white,
+        0 0 15px #ff004c,
+        0 0 30px #ff004c;
+
+    animation: titleGlow 2s infinite;
+}
+
+
+@keyframes titleGlow {
+
+    0%, 100% {
+        text-shadow:
+            0 0 5px white,
+            0 0 15px #ff004c,
+            0 0 30px #ff004c;
+    }
+
+    50% {
+        text-shadow:
+            0 0 10px white,
+            0 0 25px #ff1493,
+            0 0 45px red;
+    }
+}
+
+
+/* =========================
+   I LOVE YOU HEART
+========================= */
+
+.heart {
+
+    color: white;
+
+    font-size: 15px;
+
+    font-weight: bold;
+
+    line-height: 1.4;
+
+    white-space: nowrap;
+
+    text-shadow:
+        0 0 5px white,
+        0 0 10px #ff1493,
+        0 0 20px red,
+        0 0 35px #ff004c;
+
+    animation: heartPulse 1.5s infinite;
+}
+
+
+@keyframes heartPulse {
+
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.08);
+    }
+}
+
+
+/* =========================
+   MESSAGE
+========================= */
+
+.message {
+
+    color: white;
+
+    font-size: 20px;
+
+    margin-top: 25px;
+
+    text-shadow:
+        0 0 5px white,
+        0 0 15px #ff1493,
+        0 0 25px red;
+}
+
+
+/* =========================
+   MUSIC BUTTON
+========================= */
+
+.music-button {
+
+    margin-top: 20px;
+
+    padding: 13px 28px;
+
+    border: none;
+
+    border-radius: 30px;
+
+    background: white;
+
+    color: #ff416c;
+
+    font-size: 17px;
+
+    font-weight: bold;
+
+    box-shadow:
+        0 0 10px white,
+        0 0 25px #ff4b8b;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+
+.music-button:active {
+
+    transform: scale(0.9);
+
+}
+
+
+/* =========================
+   FALLING HEARTS
+========================= */
+
+.falling-heart {
+
+    position: fixed;
+
+    top: -50px;
+
+    color: white;
+
+    pointer-events: none;
+
+    z-index: 2;
+
+    text-shadow:
+        0 0 5px white,
+        0 0 15px #ff1493,
+        0 0 30px red;
+
+    animation:
+        fall linear forwards;
+}
+
+
+@keyframes fall {
+
+    0% {
+
+        transform:
+            translateY(-50px)
+            rotate(0deg);
+
+        opacity: 1;
+    }
+
+    100% {
+
+        transform:
+            translateY(110vh)
+            rotate(360deg);
+
+        opacity: 0;
+    }
+}
+
+
+/* =========================
+   GLOWING LOVE PARTICLES
+========================= */
+
+.love-particle {
+
+    position: fixed;
+
+    color: white;
+
+    font-size: 14px;
+
+    font-weight: bold;
+
+    pointer-events: none;
+
+    white-space: nowrap;
+
+    z-index: 3;
+
+    text-shadow:
+        0 0 5px white,
+        0 0 10px #ff69b4,
+        0 0 20px #ff1493,
+        0 0 35px red;
+
+    animation:
+        floatParticle linear forwards;
+}
+
+
+@keyframes floatParticle {
+
+    0% {
+
+        transform:
+            translateY(30px)
+            scale(0.5);
+
+        opacity: 0;
+    }
+
+    20% {
+
+        opacity: 1;
+    }
+
+    50% {
+
+        transform:
+            translateY(-40px)
+            scale(1);
+    }
+
+    100% {
+
+        transform:
+            translateY(-180px)
+            scale(0.3);
+
+        opacity: 0;
+    }
+}
+
+
+/* =========================
+   SMALL SCREEN FIX
+========================= */
+
+@media (max-width: 450px) {
+
+    h1 {
+        font-size: 28px;
+    }
+
+    .heart {
+        font-size: 12px;
+    }
+
+    .message {
+        font-size: 17px;
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- =========================
+     MUSIC
+========================= -->
+
+<audio id="music" loop>
+
+    <source
+        src="love.mp3"
+        type="audio/mpeg">
+
+</audio>
+
+
+<!-- =========================
+     MAIN CONTENT
+========================= -->
+
+<div class="container">
+
+
+    <h1>
+        ❤️ For You ❤️
+    </h1>
+
+
+    <!-- HEART MADE FROM I LOVE YOU -->
+
+    <div class="heart">
+
+        &nbsp;&nbsp;&nbsp;&nbsp;
+        I LOVE YOU
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+        I LOVE YOU
+        <br>
+
+        &nbsp;&nbsp;
+        I LOVE YOU
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+        I LOVE YOU
+        <br>
+
+        I LOVE YOU
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+        I LOVE YOU
+        <br>
+
+        I LOVE YOU
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+        I LOVE YOU
+        <br>
+
+        &nbsp;&nbsp;
+        I LOVE YOU
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+        I LOVE YOU
+        <br>
+
+        &nbsp;&nbsp;&nbsp;&nbsp;
+        I LOVE YOU
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+        I LOVE YOU
+        <br>
+
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+        I LOVE YOU
+        &nbsp;&nbsp;&nbsp;&nbsp;
+        I LOVE YOU
+        <br>
+
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+        I LOVE YOU
+
+    </div>
+
+
+    <div class="message">
+
+        You mean so much to me ❤️
+
+    </div>
+
+
+    <button
+        class="music-button"
+        onclick="playMusic()">
+
+        🎵 Play Music ❤️
+
+    </button>
+
+
+</div>
+
+
+<script>
+
+/* =========================
+   MUSIC
+========================= */
+
+function playMusic() {
+
+    const music =
+        document.getElementById("music");
+
+    music.play();
+
+    document.querySelector(
+        ".music-button"
+    ).innerHTML =
+        "🎵 Music Playing ❤️";
+}
+
+
+/* =========================
+   FALLING HEARTS
+========================= */
+
+function createHeart() {
+
+    const heart =
+        document.createElement("div");
+
+    heart.classList.add(
+        "falling-heart"
+    );
+
+    heart.innerHTML = "❤️";
+
+
+    /* Random horizontal position */
+
+    heart.style.left =
+        Math.random() * 100 + "vw";
+
+
+    /* Random size */
+
+    heart.style.fontSize =
+        (15 + Math.random() * 25) + "px";
+
+
+    /* Random falling speed */
+
+    heart.style.animationDuration =
+        (3 + Math.random() * 5) + "s";
+
+
+    document.body.appendChild(
+        heart
+    );
+
+
+    /* Remove after animation */
+
+    setTimeout(
+        function() {
+            heart.remove();
+        },
+        8000
+    );
+}
+
+
+/* =========================
+   GLOWING I LOVE YOU
+========================= */
+
+function createLoveParticle() {
+
+    const particle =
+        document.createElement("div");
+
+
+    particle.classList.add(
+        "love-particle"
+    );
+
+
+    particle.innerHTML =
+        "I LOVE YOU ❤️";
+
+
+    /* Random position */
+
+    particle.style.left =
+        Math.random() * 90 + "vw";
+
+
+    particle.style.top =
+        (50 + Math.random() * 45) + "vh";
+
+
+    /* Random size */
+
+    particle.style.fontSize =
+        (10 + Math.random() * 12) + "px";
+
+
+    /* Random floating speed */
+
+    particle.style.animationDuration =
+        (3 + Math.random() * 4) + "s";
+
+
+    document.body.appendChild(
+        particle
+    );
+
+
+    /* Remove after animation */
+
+    setTimeout(
+        function() {
+            particle.remove();
+        },
+        7000
+    );
+}
+
+
+/* =========================
+   START ANIMATIONS
+========================= */
+
+
+/* Falling hearts */
+
+setInterval(
+    createHeart,
+    250
+);
+
+
+/* I LOVE YOU particles */
+
+setInterval(
+    createLoveParticle,
+    500
+);
+
+</script>
+
+
+</body>
+
+</html>
